@@ -1,0 +1,36 @@
+services:
+  ap-php-fpm:
+    build:
+      context: ./.docker/dev
+      dockerfile: php-fpm/Dockerfile
+    volumes:
+      - './app:/var/www/app:rw'
+    environment:
+      PHP_IDE_CONFIG: "serverName=adminPanel"
+      XDEBUG_CONFIG: "remote_host=host.docker.internal"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    networks:
+      - umo-local
+  ap-nginx:
+    build:
+      context: ./.docker/dev
+      dockerfile: nginx/Dockerfile
+    volumes:
+      - './app:/var/www/app:rw'
+    ports:
+      - 8085:80
+    depends_on:
+      - ap-php-fpm
+    networks:
+      - umo-local
+networks:
+  umo-local:
+    name: umo-local
+    driver: bridge
+    driver_opts:
+      com.docker.network.driver.mtu: 1440
+    ipam:
+      driver: default
+      config:
+        - subnet: 192.168.223.0/26

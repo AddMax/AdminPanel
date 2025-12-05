@@ -1,0 +1,13 @@
+###
+GET http://localhost:8085/test
+accept: */*
+
+###
+GET http://localhost:8085/test/10
+accept: */*
+
+###
+POST http://localhost:8085/test/10
+accept: */*
+
+###
